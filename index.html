@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0a1c">
+<title>La Spinta — The Push</title>
+<meta name="description" content="La Spinta is a dark, mobile-first accountability app for daily outreach programmes. Proof screenshots never leave your phone.">
+<style>
+:root{
+  --purple:#7c3aed; --deep:#2e1065; --fuchsia:#d946ef; --lilac:#ede9fe;
+  --baby:#fce7f3; --ink:#0e0a1c; --panel:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.14); --mut:#c9bde8; --green:#22c55e;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+  background:
+    radial-gradient(circle at 90% -5%,rgba(124,58,237,.55),transparent 42%),
+    radial-gradient(circle at -10% 35%,rgba(217,70,239,.28),transparent 40%),
+    linear-gradient(165deg,#0d0a17,#1c1033 55%,#0d0a17);
+  min-height:100vh}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 110px}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.04em}.logo span{color:var(--fuchsia)}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:800;color:#f0abfc}
+.mut{color:var(--mut)} small{color:var(--mut);line-height:1.5}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:10px 0;letter-spacing:-.03em}
+h1 em{color:var(--fuchsia);font-style:normal} h2{margin:6px 0 10px;letter-spacing:-.02em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.card.hero{background:radial-gradient(circle at 85% 0,rgba(217,70,239,.45),transparent 50%),linear-gradient(150deg,rgba(124,58,237,.5),rgba(255,255,255,.06))}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.12);
+  border:1px solid var(--line);color:#f5d0fe;font-size:12px;font-weight:800}
+.pill.green{background:rgba(34,197,94,.18);color:#86efac;border-color:rgba(34,197,94,.4)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;cursor:pointer;
+  background:linear-gradient(90deg,var(--purple),var(--fuchsia));color:#fff;font-weight:900;font-size:16px;
+  box-shadow:0 14px 34px rgba(217,70,239,.35)}
+.btn:active{transform:scale(.99)} .btn.ghost{background:rgba(255,255,255,.08);color:#f5d0fe;border:1px solid var(--line);box-shadow:none}
+.btn.small{width:auto;padding:9px 14px;font-size:13px;display:inline-block}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+label{font-size:13px;font-weight:800;display:block;margin-top:12px}
+.input,textarea,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:16px;margin:7px 0 4px;
+  background:rgba(14,10,28,.75);color:#fff;font-size:15px}
+textarea{min-height:130px;resize:vertical} select option{color:#111}
+.view{display:none;animation:rise .4s ease both}.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:10px auto;
+  box-shadow:0 0 44px rgba(217,70,239,.45)}
+.ring>div{width:106px;height:106px;border-radius:50%;background:#17102b;display:grid;place-items:center;text-align:center}
+.ring b{font-size:26px;display:block;line-height:1}.ring small{font-size:11px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--fuchsia));transition:width .5s ease}
+.bar i.done{background:var(--green)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week i{font-style:normal;padding:9px 0;border-radius:12px;background:rgba(255,255,255,.09);color:var(--lilac);font-size:12px;font-weight:800}
+.week i.done{background:rgba(34,197,94,.22);color:#86efac}.week i.today{outline:2px solid var(--fuchsia)}
+.item{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}.item .grow{flex:1;min-width:0}
+.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(135deg,var(--purple),var(--fuchsia))}
+.check{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+  border:2px dashed rgba(255,255,255,.35);color:transparent}
+.check.done{background:var(--green);border-color:var(--green);color:#fff}
+.me{background:rgba(217,70,239,.16);border:1px solid rgba(240,171,252,.55);border-radius:16px;padding-left:10px;padding-right:10px}
+.tag{font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;background:rgba(217,70,239,.22);color:#f5d0fe;white-space:nowrap}
+.tag.green{background:rgba(34,197,94,.2);color:#86efac}.tag.lilac{background:rgba(124,58,237,.35);color:var(--lilac)}
+.drop{border:2px dashed rgba(168,85,247,.8);border-radius:20px;padding:22px;text-align:center;background:rgba(255,255,255,.04);cursor:pointer}
+.drop input{display:none}
+.msg{border-radius:16px;padding:13px 15px;margin:12px 0;font-weight:700;line-height:1.45;display:none}
+.msg.on{display:block}.msg.ok{background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.45);color:#bbf7d0}
+.msg.err{background:rgba(217,70,239,.14);border:1px solid rgba(240,171,252,.5);color:#f5d0fe}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(14,10,28,.94);border-top:1px solid var(--line);
+  backdrop-filter:blur(12px);z-index:20}
+nav .inner{max-width:560px;margin:auto;display:flex}
+nav button{flex:1;background:none;border:0;color:#a99cc9;padding:11px 2px 13px;font-size:11px;font-weight:800;cursor:pointer}
+nav button b{display:block;font-size:18px;line-height:1.1} nav button.on{color:#f0abfc}
+.prog{cursor:pointer;text-align:left;width:100%;color:#fff}
+.prog:hover{border-color:rgba(240,171,252,.6)}
+.win-btn{font-size:19px;padding:19px;background:linear-gradient(90deg,var(--fuchsia),var(--purple))}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#2e1065;
+  font-weight:900;border-radius:999px;padding:12px 18px;opacity:0;transition:.3s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hidden{display:none!important}
+footer{margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ MEMBERS' GATE ============ -->
+  <section class="view on" id="view-gate">
+    <div class="spread"><div class="logo">La <span>Spinta</span></div><span class="pill">Demo</span></div>
+    <p class="eyebrow" style="margin-top:34px">Members only · Invite link</p>
+    <h1>Are you in<br>the <em>push?</em></h1>
+    <p class="mut" style="line-height:1.6">La Spinta — “The Push”. Show your working every day, keep your streak alive, and let the board speak. Choose your programme to enter.</p>
+
+    <button class="card prog" data-enter="maureen">
+      <span class="pill">Job hunting</span>
+      <h2 style="margin-top:10px">Maureen's Job Hunt</h2>
+      <small>Combined daily outreach target across Gmail, Instagram and LinkedIn. Wins wall included — when somebody gets the job, the whole group sees it.</small>
+      <p><b>Enter programme →</b></p>
+    </button>
+
+    <button class="card prog" data-enter="bba">
+      <span class="pill">Business Boosters Academy</span>
+      <h2 style="margin-top:10px">BBA Push Group</h2>
+      <small>20 Facebook/TikTok comments + 20 Facebook/Instagram cold DMs daily. Separate quotas, no email. Both must be done.</small>
+      <p><b>Enter programme →</b></p>
+    </button>
+
+    <div class="card">
+      <b>Your screenshot never leaves your phone.</b>
+      <p><small>Proof images are selected and read on your device only. La Spinta records who you sent to — never the screenshot itself.</small></p>
+    </div>
+    <p style="text-align:center"><small>Seeded demo data · Built by Shekinah Avagah</small></p>
+  </section>
+
+  <!-- ============ TODAY ============ -->
+  <section class="view" id="view-today">
+    <div class="spread"><div class="logo">La <span>Spinta</span></div><span class="pill" id="today-prog"></span></div>
+    <p class="eyebrow" style="margin-top:26px" id="today-date"></p>
+    <h1 id="today-head">Today's push</h1>
+
+    <div class="card hero">
+      <div class="ring" id="ring"><div><div><b id="ring-num">0/0</b><small>done today</small></div></div></div>
+      <div class="spread">
+        <span class="pill" id="streak-pill">🔥 12-day streak</span>
+        <span class="pill" id="rank-pill">Rank —</span>
+        <span class="pill" id="deadline-pill">By 9:00pm</span>
+      </div>
+      <div id="quota-list" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="spread"><b>This week</b><small>Africa/Lagos</small></div>
+      <div class="week" id="week" style="margin-top:12px"></div>
+    </div>
+
+    <div id="today-win-slot"></div>
+
+    <button class="btn" data-go="proof">Add today's proof →</button>
+    <p><button class="btn ghost" data-go="gate">Switch programme</button></p>
+  </section>
+
+  <!-- ============ ADD PROOF ============ -->
+  <section class="view" id="view-proof">
+    <p class="eyebrow">Add proof</p>
+    <h1>Show your <em>working.</em></h1>
+    <p class="mut" style="line-height:1.6">Pick your screenshots in bulk, then confirm who each one was for. Today's date must show at the top of the phone screen; a sent-list screenshot is enough.</p>
+
+    <div class="card">
+      <b>1 · Which quota?</b>
+      <div id="proof-quotas" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <b>2 · Pick screenshots</b>
+      <label class="drop" style="margin-top:12px">
+        <input type="file" id="files" accept="image/*" multiple>
+        <span style="font-size:30px">🖼️</span><br>
+        <b>Tap to choose screenshots</b><br>
+        <small id="file-note">They stay on this phone. Nothing is uploaded or saved.</small>
+      </label>
+    </div>
+
+    <div class="card">
+      <b>3 · Confirm who / what each proof was for</b>
+      <p><small>One name, handle or post per line. Edit freely — this list is the only thing La Spinta records. Duplicates are blocked, and a quota locks when it reaches its target. No extra credit, no carry-over.</small></p>
+      <textarea id="names" placeholder="@adaeze.bakes&#10;@tunde.fits&#10;Glow Skin launch post"></textarea>
+      <div class="msg" id="proof-msg"></div>
+      <button class="btn" id="submit-proof">Count my proof →</button>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="view" id="view-board">
+    <p class="eyebrow">Leaderboard</p>
+    <h1>The board<br>doesn't <em>lie.</em></h1>
+    <p class="mut" id="board-sub"></p>
+    <div class="card" id="board-list"></div>
+  </section>
+
+  <!-- ============ FOLLOW-UPS ============ -->
+  <section class="view" id="view-follow">
+    <p class="eyebrow">Follow-ups</p>
+    <h1>Who owes you<br>a <em>reply?</em></h1>
+    <div class="card"><b>Follow-ups do not count toward today's target.</b>
+      <p><small>This is your pipeline only — who responded, who went quiet, and who to check back on, with a date so La Spinta resurfaces them.</small></p></div>
+    <div class="card" id="follow-list"></div>
+    <div class="card">
+      <b>Add a follow-up</b>
+      <label for="fu-name">Name / handle</label>
+      <input class="input" id="fu-name" placeholder="@brandname">
+      <label for="fu-status">Status</label>
+      <select id="fu-status">
+        <option>Did not respond</option><option>Responded</option>
+        <option>Followed up</option><option>Check back</option>
+      </select>
+      <label for="fu-date">Check-back date (if checking back)</label>
+      <input class="input" type="date" id="fu-date">
+      <div class="msg" id="fu-msg"></div>
+      <button class="btn" id="add-follow">Add to pipeline →</button>
+    </div>
+  </section>
+
+  <!-- ============ WINS (job-hunting programmes only) ============ -->
+  <section class="view" id="view-wins">
+    <p class="eyebrow">Wins wall</p>
+    <h1>People are<br>getting <em>jobs.</em></h1>
+    <p class="mut" id="wins-count"></p>
+    <button class="btn win-btn" id="open-win">🎉 Yes, I got the job!</button>
+
+    <div class="card hidden" id="win-form-card">
+      <b>Tell the group 🎉</b>
+      <label for="win-name">Your name</label>
+      <input class="input" id="win-name" value="Adaeze (you)">
+      <label for="win-role">Role / company <small>(optional)</small></label>
+      <input class="input" id="win-role" placeholder="Social Media Manager · GlowCo">
+      <label for="win-start">Start date <small>(optional)</small></label>
+      <input class="input" type="date" id="win-start">
+      <div class="msg" id="win-msg"></div>
+      <button class="btn" id="submit-win">Post my win →</button>
+    </div>
+
+    <div class="card" id="wins-list"></div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section class="view" id="view-admin">
+    <p class="eyebrow">Admin</p>
+    <h1>Behind the <em>push.</em></h1>
+    <div class="row">
+      <div class="card" style="text-align:center"><b style="font-size:30px" id="adm-done">0</b><br><small>done today</small></div>
+      <div class="card" style="text-align:center"><b style="font-size:30px" id="adm-notyet">0</b><br><small>not yet</small></div>
+      <div class="card" style="text-align:center"><b style="font-size:30px" id="adm-total">0</b><br><small>students</small></div>
+    </div>
+    <div id="adm-wins-slot"></div>
+    <div class="card"><div class="spread"><b>Students today</b>
+      <button class="btn small" id="nudge">Nudge not-yet 📣</button></div>
+      <div id="adm-list"></div></div>
+    <div class="card"><b>Programme settings</b><div id="adm-settings"></div></div>
+    <div class="card">
+      <b>Demo controls</b>
+      <p><small>All data here is seeded demo data stored only in this browser (localStorage).</small></p>
+      <button class="btn ghost" id="reset">Reset demo data</button>
+    </div>
+  </section>
+
+  <footer><small>La Spinta · The Push · Demo build by Shekinah Avagah</small></footer>
+</div>
+
+<nav class="hidden" id="nav"><div class="inner" id="nav-inner"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= La Spinta — lean demo build =================
+   Single file, no build step, localStorage only.
+   Privacy rule: proof screenshots are never uploaded or saved.
+   Only recipient/post names and completion status are recorded. */
+
+const PROGRAMMES = {
+  maureen: {
+    id:"maureen", name:"Maureen's Job Hunt", type:"job",
+    deadline:"9:00pm", reminder:"6:00pm", timezone:"Africa/Lagos", rhythm:"Daily",
+    invite:"laspinta.example/maureen (placeholder)",
+    quotas:[{id:"outreach",label:"Job outreach",channels:"Gmail · Instagram · LinkedIn — one combined target",target:20}]
+  },
+  bba: {
+    id:"bba", name:"BBA Push Group", type:"push",
+    deadline:"9:00pm", reminder:"6:00pm", timezone:"Africa/Lagos", rhythm:"Daily",
+    invite:"laspinta.example/bba (placeholder)",
+    quotas:[
+      {id:"comments",label:"Comments",channels:"Facebook · TikTok",target:20},
+      {id:"dms",label:"Cold DMs",channels:"Facebook · Instagram · No email",target:20}
+    ]
+  }
+};
+
+/* Seeded demo classmates (labelled demo in the UI). done = today's count. */
+const SEED_BOARD = {
+  maureen:[
+    ["Chiamaka O.",20,15],["Tunde A.",20,11],["Blessing E.",18,9],["You (Adaeze)",0,12],
+    ["Funmi S.",16,7],["Ibrahim K.",14,6],["Ngozi P.",12,5],["Seun D.",9,3],
+    ["Halima R.",7,2],["Victor N.",4,1]
+  ],
+  bba:[
+    ["Mariam B.",40,16],["Kelechi U.",40,13],["You (Adaeze)",0,12],["Ruth O.",36,10],
+    ["Daniel F.",33,8],["Grace I.",29,7],["Yusuf L.",24,5],["Peace A.",18,4],
+    ["Chuka M.",11,2],["Bola T.",6,1]
+  ]
+};
+const SEED_FOLLOW = [
+  {name:"@glowco.ng",status:"Check back",date:"2026-12-17"},
+  {name:"@fitwithtunde",status:"Responded",date:""},
+  {name:"@adaeze.bakes",status:"Followed up",date:""},
+  {name:"@skincarebyfunmi",status:"Did not respond",date:""}
+];
+const SEED_WINS = [
+  {name:"Chiamaka O.",role:"Content Lead · BrightMart",start:"2026-12-21"},
+  {name:"Tunde A.",role:"Customer Support · FinEdge",start:""},
+  {name:"Blessing E.",role:"",start:"2026-12-28"}
+];
+
+const KEY = "laspinta-demo-v1";
+function freshState(){
+  return {
+    programme:null, proofQuota:null, hired:false,
+    proofs:{maureen:{outreach:[]}, bba:{comments:[],dms:[]}},
+    followups:JSON.parse(JSON.stringify(SEED_FOLLOW)),
+    wins:JSON.parse(JSON.stringify(SEED_WINS))
+  };
+}
+let state;
+try{ state = JSON.parse(localStorage.getItem(KEY)) || freshState(); }
+catch(e){ state = freshState(); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const prog = () => PROGRAMMES[state.programme];
+const isJob = () => prog() && prog().type === "job";
+
+function myDone(p){
+  return PROGRAMMES[p].quotas.reduce((n,q)=>n+(state.proofs[p][q.id]||[]).length,0);
+}
+function targetTotal(p){ return PROGRAMMES[p].quotas.reduce((n,q)=>n+q.target,0); }
+
+function boardRows(p){
+  const rows = SEED_BOARD[p].map(([name,done,streak])=>({
+    name, streak, me:name.startsWith("You"),
+    done: name.startsWith("You") ? myDone(p) : done
+  }));
+  rows.sort((a,b)=> b.done-a.done || b.streak-a.streak);
+  return rows;
+}
+function myRank(p){ return boardRows(p).findIndex(r=>r.me)+1; }
+
+let toastTimer;
+function toast(text){
+  const t=$("toast"); t.textContent=text; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),2600);
+}
+function showMsg(id,text,ok){
+  const m=$(id); m.textContent=text; m.className="msg on "+(ok?"ok":"err");
+}
+
+/* ---------- navigation ---------- */
+const NAV = [
+  ["today","◎","Today"],["proof","＋","Proof"],["board","♛","Board"],
+  ["follow","↩","Follow-ups"],["wins","🎉","Wins"],["admin","⚙","Admin"]
+];
+function renderNav(active){
+  const items = NAV.filter(([id])=> id!=="wins" || isJob()); // Wins: job-hunting only
+  $("nav-inner").innerHTML = items.map(([id,icon,label])=>
+    `<button data-go="${id}" class="${id===active?"on":""}"><b>${icon}</b>${label}</button>`).join("");
+  $("nav").classList.toggle("hidden", !state.programme || active==="gate");
+}
+function go(view){
+  if(view==="wins" && !isJob()) view="today"; // never in BBA
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
+  renderNav(view);
+  if(view==="today") renderToday();
+  if(view==="proof") renderProof();
+  if(view==="board") renderBoard();
+  if(view==="follow") renderFollow();
+  if(view==="wins") renderWins();
+  if(view==="admin") renderAdmin();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",e=>{
+  const enter=e.target.closest("[data-enter]");
+  if(enter){
+    state.programme=enter.dataset.enter;
+    state.proofQuota=prog().quotas[0].id; save(); go("today"); return;
+  }
+  const goBtn=e.target.closest("[data-go]");
+  if(goBtn) go(goBtn.dataset.go);
+});
+
+/* ---------- today ---------- */
+function renderToday(){
+  const p=prog(), done=myDone(p.id), total=targetTotal(p.id);
+  const pct=total?Math.round(done/total*100):0;
+  $("today-prog").textContent=p.name;
+  $("today-date").textContent=new Date().toLocaleDateString("en-NG",
+    {weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Lagos"})+" · Lagos";
+  $("today-head").innerHTML = done>=total ? "Day locked. <em>Well done.</em>" : "Today's <em>push</em>";
+  $("ring").style.background=`conic-gradient(var(--fuchsia) 0 ${pct}%, rgba(255,255,255,.15) ${pct}% 100%)`;
+  $("ring-num").textContent=`${done}/${total}`;
+  $("rank-pill").textContent=`Rank #${myRank(p.id)} of ${SEED_BOARD[p.id].length} (demo)`;
+  $("deadline-pill").textContent=`By ${p.deadline} Lagos`;
+  $("quota-list").innerHTML=p.quotas.map(q=>{
+    const n=(state.proofs[p.id][q.id]||[]).length, locked=n>=q.target;
+    return `<div style="margin-top:14px">
+      <div class="spread"><b>${esc(q.label)}</b>
+        <span class="pill ${locked?"green":""}">${locked?"✓ Locked":n+"/"+q.target}</span></div>
+      <small>${esc(q.channels)}</small>
+      <div class="bar"><i class="${locked?"done":""}" style="width:${Math.min(100,n/q.target*100)}%"></i></div>
+    </div>`;
+  }).join("");
+  const days=["M","T","W","T","F","S","S"], todayIdx=(new Date().getDay()+6)%7;
+  $("week").innerHTML=days.map((d,i)=>
+    `<i class="${i<todayIdx?"done":i===todayIdx?"today":""}">${i<todayIdx?"✓":d}</i>`).join("");
+  $("today-win-slot").innerHTML = isJob() ? `
+    <div class="card hero" style="text-align:center">
+      <b style="font-size:19px">🎉 ${state.wins.length} people in this group have got the job</b>
+      <p><small>Every win is proof the push works. Got yours?</small></p>
+      <button class="btn win-btn" data-go="wins">Yes, I got the job!</button>
+    </div>` : "";
+}
+
+/* ---------- proof ---------- */
+function renderProof(){
+  const p=prog();
+  if(!p.quotas.some(q=>q.id===state.proofQuota)) state.proofQuota=p.quotas[0].id;
+  $("proof-quotas").innerHTML=p.quotas.map(q=>{
+    const n=(state.proofs[p.id][q.id]||[]).length, locked=n>=q.target;
+    const on=state.proofQuota===q.id;
+    return `<button class="btn ${on?"":"ghost"}" data-quota="${q.id}" style="margin:6px 0" ${locked?"disabled":""}>
+      ${esc(q.label)} — ${locked?"✓ locked at "+q.target:n+"/"+q.target}</button>
+      <small>${esc(q.channels)}</small>`;
+  }).join("");
+  document.querySelectorAll("[data-quota]").forEach(b=>b.onclick=()=>{
+    state.proofQuota=b.dataset.quota; save(); renderProof();
+  });
+}
+$("files").addEventListener("change",e=>{
+  const n=e.target.files.length;
+  $("file-note").textContent = n
+    ? `${n} screenshot${n>1?"s":""} selected on this phone — not uploaded, not saved. Now confirm the names below.`
+    : "They stay on this phone. Nothing is uploaded or saved.";
+});
+$("submit-proof").addEventListener("click",()=>{
+  const p=prog(), q=p.quotas.find(x=>x.id===state.proofQuota);
+  const existing=state.proofs[p.id][q.id];
+  if(existing.length>=q.target)
+    return showMsg("proof-msg",`${q.label} is locked at ${q.target}. No extra credit — come back tomorrow.`,false);
+  const lines=$("names").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)
+    return showMsg("proof-msg","Add at least one name, handle or post — one per line.",false);
+  const seen=new Set(existing.map(s=>s.toLowerCase())), fresh=[], dupes=[];
+  for(const line of lines){
+    const k=line.toLowerCase();
+    if(seen.has(k)) dupes.push(line); else { seen.add(k); fresh.push(line); }
+  }
+  const room=q.target-existing.length, accepted=fresh.slice(0,room), overflow=fresh.length-accepted.length;
+  existing.push(...accepted); save();
+  $("names").value=""; $("files").value="";
+  $("file-note").textContent="They stay on this phone. Nothing is uploaded or saved.";
+  let text=`Counted ${accepted.length} for ${q.label} (${existing.length}/${q.target}).`;
+  if(dupes.length) text+=` Blocked ${dupes.length} duplicate${dupes.length>1?"s":""}: ${dupes.join(", ")}.`;
+  if(overflow>0) text+=` ${overflow} over the target not counted — quota locks at ${q.target}, no extra credit.`;
+  if(existing.length>=q.target) text+=` ${q.label} locked ✓`;
+  showMsg("proof-msg",text,accepted.length>0);
+  renderProof();
+  if(myDone(p.id)>=targetTotal(p.id)) celebrate();
+});
+
+/* ---------- leaderboard ---------- */
+function renderBoard(){
+  const p=prog(), total=targetTotal(p.id), rows=boardRows(p.id);
+  $("board-sub").textContent=`${p.name} · demo classmates · your progress updates live as you add proof.`;
+  $("board-list").innerHTML=rows.map((r,i)=>{
+    const done=r.done>=total;
+    const hiredBadge = (r.me && state.hired && isJob()) ? `<span class="tag green">🎉 Got the job</span>` : "";
+    return `<div class="item ${r.me?"me":""}">
+      <b style="width:26px">#${i+1}</b>
+      <div class="avatar">${esc(r.name.replace("You (","").charAt(0))}</div>
+      <div class="grow"><b>${esc(r.name)}</b> ${hiredBadge}<br>
+      <small>${r.done}/${total} today · 🔥 ${r.streak}-day streak</small></div>
+      <span class="check ${done?"done":""}">✓</span></div>`;
+  }).join("");
+}
+
+/* ---------- follow-ups ---------- */
+const STATUSES=["Responded","Did not respond","Followed up","Check back"];
+function renderFollow(){
+  $("follow-list").innerHTML = state.followups.length ? state.followups.map((f,i)=>`
+    <div class="item"><div class="grow"><b>${esc(f.name)}</b><br>
+      <small>${f.status==="Check back"&&f.date?"Check back on "+esc(f.date):"Pipeline only — not counted"}</small></div>
+      <select data-fu="${i}" style="width:auto;margin:0;padding:9px 10px">
+        ${STATUSES.map(s=>`<option ${s===f.status?"selected":""}>${s}</option>`).join("")}
+      </select></div>`).join("")
+    : "<p><small>No follow-ups yet. Add your first below.</small></p>";
+  document.querySelectorAll("[data-fu]").forEach(sel=>sel.onchange=()=>{
+    state.followups[+sel.dataset.fu].status=sel.value; save(); renderFollow();
+    toast("Status updated — still not counted toward today.");
+  });
+}
+$("add-follow").addEventListener("click",()=>{
+  const name=$("fu-name").value.trim();
+  if(!name) return showMsg("fu-msg","Add a name or handle first.",false);
+  state.followups.unshift({name,status:$("fu-status").value,date:$("fu-date").value});
+  save(); $("fu-name").value=""; $("fu-date").value="";
+  showMsg("fu-msg",`${name} added to your pipeline. Follow-ups never count toward the daily target.`,true);
+  renderFollow();
+});
+
+/* ---------- wins (job-hunting only) ---------- */
+function celebrate(){
+  const box=document.createElement("div"); box.className="confetti";
+  const colours=["#d946ef","#7c3aed","#f9a8d4","#ede9fe","#ffffff","#22c55e"];
+  for(let i=0;i<70;i++){
+    const piece=document.createElement("i");
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.background=colours[i%colours.length];
+    piece.style.animationDelay=(Math.random()*0.7)+"s";
+    piece.style.transform=`rotate(${Math.random()*360}deg)`;
+    box.appendChild(piece);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(),3600);
+}
+function renderWins(){
+  if(!isJob()) return;
+  $("wins-count").textContent=
+    `${state.wins.length} ${state.wins.length===1?"person has":"people have"} got the job in ${prog().name} — and counting.`;
+  $("wins-list").innerHTML=state.wins.map(w=>`
+    <div class="item"><div class="avatar">🎉</div>
+      <div class="grow"><b>${esc(w.name)}</b><br>
+      <small>${esc(w.role||"Got the job")}${w.start?" · starts "+esc(w.start):""}</small></div>
+      <span class="tag green">Hired</span></div>`).join("");
+}
+$("open-win").addEventListener("click",()=>{
+  $("win-form-card").classList.toggle("hidden");
+  $("win-form-card").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("submit-win").addEventListener("click",()=>{
+  if(!isJob()) return;
+  const name=$("win-name").value.trim()||"Adaeze (you)";
+  state.wins.unshift({name,role:$("win-role").value.trim(),start:$("win-start").value});
+  state.hired=true; save();
+  $("win-role").value=""; $("win-start").value="";
+  $("win-form-card").classList.add("hidden");
+  renderWins(); celebrate();
+  toast("🎉 Your win is on the wall. The group can see it!");
+});
+
+/* ---------- admin ---------- */
+function renderAdmin(){
+  const p=prog(), total=targetTotal(p.id), rows=boardRows(p.id);
+  const done=rows.filter(r=>r.done>=total).length;
+  $("adm-done").textContent=done;
+  $("adm-notyet").textContent=rows.length-done;
+  $("adm-total").textContent=rows.length;
+  $("adm-list").innerHTML=rows.map(r=>`
+    <div class="item ${r.me?"me":""}"><div class="grow"><b>${esc(r.name)}</b><br>
+      <small>${r.done}/${total} today</small></div>
+      <span class="tag ${r.done>=total?"green":"lilac"}">${r.done>=total?"✓ Done":"Not yet"}</span></div>`).join("");
+  $("adm-wins-slot").innerHTML = isJob() ? `
+    <div class="card hero"><b style="font-size:19px">🎉 ${state.wins.length} job wins in this programme</b>
+      ${state.wins.map(w=>`<div class="item"><div class="grow"><b>${esc(w.name)}</b><br>
+        <small>${esc(w.role||"Got the job")}${w.start?" · starts "+esc(w.start):""}</small></div>
+        <span class="tag green">Hired</span></div>`).join("")}
+    </div>` : "";
+  $("adm-settings").innerHTML=`
+    <p><small>Programme</small><br><b>${esc(p.name)}</b> (${isJob()?"job hunting":"comment/DM push"})</p>
+    ${p.quotas.map(q=>`<p><small>${esc(q.label)}</small><br><b>${q.target} daily</b> · ${esc(q.channels)}</p>`).join("")}
+    <p><small>Rhythm · deadline · reminder</small><br><b>${p.rhythm} · by ${p.deadline} · remind ${p.reminder}</b></p>
+    <p><small>Timezone (one per programme)</small><br><b>${p.timezone}</b></p>
+    <p><small>Student invite link</small><br><b>${esc(p.invite)}</b></p>
+    <p><small>Proof</small><br><b>Auto-approved · duplicates blocked · screenshots never saved</b></p>`;
+}
+$("nudge").addEventListener("click",()=>toast("📣 Demo nudge sent to everyone not yet done."));
+$("reset").addEventListener("click",()=>{
+  const keep=state.programme; state=freshState(); state.programme=keep;
+  state.proofQuota=prog().quotas[0].id; save(); go("admin");
+  toast("Demo data reset.");
+});
+
+/* ---------- start ---------- */
+if(state.programme && PROGRAMMES[state.programme]) go("today"); else go("gate");
+</script>
+</body>
+</html>
