@@ -81,3 +81,50 @@ fuchsia pink, light lilac, baby pink, black, white). Green means one thing:
    screenshots automatically, with the same confirm/edit step.
 3. **Reminders** at the admin-set time, admin override/spot-checks, and
    exports for programme owners.
+
+## Access roles (demo)
+
+La Spinta has three levels of access. Demo codes are shown on the gate
+under **Demo access** so anyone reviewing the build can try every role;
+real owner/admin accounts and invite-link login come with the backend.
+
+| Role | Who | Demo code | Sees |
+| --- | --- | --- | --- |
+| 👑 Owner | Shekinah (main owner) | `owner-push` | **All** programmes: overview, manage either admin, approve organisation requests |
+| 🗝️ Programme Admin | Maureen | `maureen-push` | **Only** Maureen's Job Hunt |
+| 🗝️ Programme Admin | BBA Admin | `bba-push` | **Only** BBA Push Group |
+| 🔥 Student | Group members | — (invite link) | Their programme: today, proof, board, follow-ups, wins (job programmes) |
+
+- Wrong code → friendly error, no entry. Role persists in the browser;
+  **Sign out / switch role** is on every signed-in screen.
+- Admin isolation is enforced: a programme admin cannot open the owner
+  dashboard or the other programme.
+- **Owner dashboard** — every programme's students, done-today count and
+  job wins, one-tap into either programme's admin, and an organisation
+  approval list (organisations join free, Shekinah approves first).
+- **Programme Admin page** — their students done/not-yet, editable quota
+  targets, deadline and reminder time, a copyable student invite link,
+  and (Maureen only) the job-wins list.
+
+## Programme colours 🎨
+
+Each programme admin (or the owner) can recolour **their own programme**
+to match their group: preset swatches (La Spinta purple, fuchsia, lilac,
+baby pink, royal blue, emerald, orange, red, gold, teal) or any custom
+colour. Buttons, glows and progress change immediately, the choice
+persists per programme, and students entering that programme see the
+group's colour. Changing BBA's colour never touches Maureen's.
+**Reset to La Spinta purple** restores the default.
+
+## Deep links
+
+- `?org=maureen` / `?org=bba` — opens straight into that programme
+  (this is the student invite link admins copy).
+- `?role=owner` — owner access-code screen.
+- `?role=admin&org=bba` — that programme's admin access-code screen.
+
+## Links
+
+- **Live app:** https://sheky20.github.io/la-spinta/
+- **Code:** https://github.com/sheky20/la-spinta
+- Pretty link: coming

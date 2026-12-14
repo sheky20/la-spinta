@@ -10,22 +10,24 @@
 :root{
   --purple:#7c3aed; --deep:#2e1065; --fuchsia:#d946ef; --lilac:#ede9fe;
   --baby:#fce7f3; --ink:#0e0a1c; --panel:rgba(255,255,255,.07);
+  --accent:#7c3aed; --accent2:#d946ef;
+  --glowA:rgba(124,58,237,.55); --glowB:rgba(217,70,239,.28);
   --line:rgba(255,255,255,.14); --mut:#c9bde8; --green:#22c55e;
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
   background:
-    radial-gradient(circle at 90% -5%,rgba(124,58,237,.55),transparent 42%),
-    radial-gradient(circle at -10% 35%,rgba(217,70,239,.28),transparent 40%),
+    radial-gradient(circle at 90% -5%,var(--glowA),transparent 42%),
+    radial-gradient(circle at -10% 35%,var(--glowB),transparent 40%),
     linear-gradient(165deg,#0d0a17,#1c1033 55%,#0d0a17);
   min-height:100vh}
 button,input,textarea,select{font:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:22px 18px 110px}
-.logo{font-size:30px;font-weight:900;letter-spacing:-.04em}.logo span{color:var(--fuchsia)}
+.logo{font-size:30px;font-weight:900;letter-spacing:-.04em}.logo span{color:var(--accent2)}
 .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:800;color:#f0abfc}
 .mut{color:var(--mut)} small{color:var(--mut);line-height:1.5}
 h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:10px 0;letter-spacing:-.03em}
-h1 em{color:var(--fuchsia);font-style:normal} h2{margin:6px 0 10px;letter-spacing:-.02em}
+h1 em{color:var(--accent2);font-style:normal} h2{margin:6px 0 10px;letter-spacing:-.02em}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;
   box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
 .card.hero{background:radial-gradient(circle at 85% 0,rgba(217,70,239,.45),transparent 50%),linear-gradient(150deg,rgba(124,58,237,.5),rgba(255,255,255,.06))}
@@ -33,8 +35,8 @@ h1 em{color:var(--fuchsia);font-style:normal} h2{margin:6px 0 10px;letter-spacin
   border:1px solid var(--line);color:#f5d0fe;font-size:12px;font-weight:800}
 .pill.green{background:rgba(34,197,94,.18);color:#86efac;border-color:rgba(34,197,94,.4)}
 .btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 18px;cursor:pointer;
-  background:linear-gradient(90deg,var(--purple),var(--fuchsia));color:#fff;font-weight:900;font-size:16px;
-  box-shadow:0 14px 34px rgba(217,70,239,.35)}
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:16px;
+  box-shadow:0 14px 34px var(--glowB)}
 .btn:active{transform:scale(.99)} .btn.ghost{background:rgba(255,255,255,.08);color:#f5d0fe;border:1px solid var(--line);box-shadow:none}
 .btn.small{width:auto;padding:9px 14px;font-size:13px;display:inline-block}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -46,19 +48,19 @@ textarea{min-height:130px;resize:vertical} select option{color:#111}
 .view{display:none;animation:rise .4s ease both}.view.on{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:10px auto;
-  box-shadow:0 0 44px rgba(217,70,239,.45)}
+  box-shadow:0 0 44px var(--glowB)}
 .ring>div{width:106px;height:106px;border-radius:50%;background:#17102b;display:grid;place-items:center;text-align:center}
 .ring b{font-size:26px;display:block;line-height:1}.ring small{font-size:11px}
 .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--fuchsia));transition:width .5s ease}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease}
 .bar i.done{background:var(--green)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .week i{font-style:normal;padding:9px 0;border-radius:12px;background:rgba(255,255,255,.09);color:var(--lilac);font-size:12px;font-weight:800}
-.week i.done{background:rgba(34,197,94,.22);color:#86efac}.week i.today{outline:2px solid var(--fuchsia)}
+.week i.done{background:rgba(34,197,94,.22);color:#86efac}.week i.today{outline:2px solid var(--accent2)}
 .item{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}.item .grow{flex:1;min-width:0}
 .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;font-weight:900;
-  background:linear-gradient(135deg,var(--purple),var(--fuchsia))}
+  background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .check{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;font-weight:900;
   border:2px dashed rgba(255,255,255,.35);color:transparent}
 .check.done{background:var(--green);border-color:var(--green);color:#fff}
@@ -74,10 +76,10 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(14,10,28,.94);border-
   backdrop-filter:blur(12px);z-index:20}
 nav .inner{max-width:560px;margin:auto;display:flex}
 nav button{flex:1;background:none;border:0;color:#a99cc9;padding:11px 2px 13px;font-size:11px;font-weight:800;cursor:pointer}
-nav button b{display:block;font-size:18px;line-height:1.1} nav button.on{color:#f0abfc}
+nav button b{display:block;font-size:18px;line-height:1.1} nav button.on{color:var(--accent2)}
 .prog{cursor:pointer;text-align:left;width:100%;color:#fff}
 .prog:hover{border-color:rgba(240,171,252,.6)}
-.win-btn{font-size:19px;padding:19px;background:linear-gradient(90deg,var(--fuchsia),var(--purple))}
+.win-btn{font-size:19px;padding:19px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:3px;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
@@ -86,6 +88,16 @@ nav button b{display:block;font-size:18px;line-height:1.1} nav button.on{color:#
 .toast.on{opacity:1;transform:translateX(-50%)}
 .hidden{display:none!important}
 footer{margin-top:26px;text-align:center}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.role-grid button{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:16px;
+  padding:13px 6px;font-weight:900;cursor:pointer;font-size:13px}
+.role-grid button span{display:block;font-size:22px;margin-bottom:4px}
+.role-grid button.on{border-color:var(--accent2);background:rgba(255,255,255,.14);box-shadow:0 0 22px var(--glowB)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.swatch.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 0 24px var(--glowB)}
+code{background:rgba(255,255,255,.13);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-weight:800;color:#fff}
+input[type=color]{width:64px;height:46px;border:1px solid var(--line);border-radius:14px;background:none;padding:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -97,6 +109,16 @@ footer{margin-top:26px;text-align:center}
     <p class="eyebrow" style="margin-top:34px">Members only · Invite link</p>
     <h1>Are you in<br>the <em>push?</em></h1>
     <p class="mut" style="line-height:1.6">La Spinta — “The Push”. Show your working every day, keep your streak alive, and let the board speak. Choose your programme to enter.</p>
+
+    <div class="card">
+      <b>Who is entering?</b>
+      <div class="role-grid" id="role-grid">
+        <button data-role="owner"><span>👑</span>Owner<br><small>Shekinah</small></button>
+        <button data-role="admin"><span>🗝️</span>Admin<br><small>Maureen / BBA</small></button>
+        <button data-role="student" class="on"><span>🔥</span>Student<br><small>Today's push</small></button>
+      </div>
+      <p><small id="role-note">Students: choose your programme below.</small></p>
+    </div>
 
     <button class="card prog" data-enter="maureen">
       <span class="pill">Job hunting</span>
@@ -113,10 +135,50 @@ footer{margin-top:26px;text-align:center}
     </button>
 
     <div class="card">
+      <b>Demo access</b>
+      <p><small>Try every role — demo codes only, real accounts come with the backend:<br>
+      👑 Owner (Shekinah): <code>owner-push</code><br>
+      🗝️ Maureen (her programme only): <code>maureen-push</code><br>
+      🗝️ BBA Admin (BBA only): <code>bba-push</code></small></p>
+    </div>
+
+    <div class="card">
       <b>Your screenshot never leaves your phone.</b>
       <p><small>Proof images are selected and read on your device only. La Spinta records who you sent to — never the screenshot itself.</small></p>
     </div>
     <p style="text-align:center"><small>Seeded demo data · Built by Shekinah Avagah</small></p>
+  </section>
+
+  <!-- ============ ACCESS CODE ============ -->
+  <section class="view" id="view-access">
+    <div class="spread"><div class="logo">La <span>Spinta</span></div><span class="pill" id="access-pill">Access</span></div>
+    <p class="eyebrow" style="margin-top:30px">Members only</p>
+    <h1 id="access-head">Enter your <em>code.</em></h1>
+    <p class="mut" id="access-sub" style="line-height:1.6"></p>
+    <div class="card">
+      <div id="access-org-slot"></div>
+      <label for="access-code">Access code</label>
+      <input class="input" id="access-code" type="password" autocomplete="off" placeholder="Your demo code">
+      <div class="msg" id="access-msg"></div>
+      <button class="btn" id="access-submit">Enter →</button>
+      <p><button class="btn ghost" data-go="gate">← Back to gate</button></p>
+      <p><small>Demo codes are shown on the gate under “Demo access”. Real owner/admin accounts arrive with the backend — codes are never the final security.</small></p>
+    </div>
+  </section>
+
+  <!-- ============ OWNER DASHBOARD ============ -->
+  <section class="view" id="view-owner">
+    <div class="spread"><div class="logo">La <span>Spinta</span></div><span class="pill">👑 Owner</span></div>
+    <p class="eyebrow" style="margin-top:26px">Main owner · Shekinah</p>
+    <h1>Every programme.<br><em>One push.</em></h1>
+    <p class="mut" style="line-height:1.6">You see and manage all programmes. Each programme admin sees only their own group.</p>
+    <div id="owner-programmes"></div>
+    <div class="card">
+      <b>Organisation requests</b>
+      <p><small>New organisations join free, but only after you approve them.</small></p>
+      <div id="owner-org-requests"></div>
+    </div>
+    <button class="btn ghost" id="owner-signout">Sign out / switch role</button>
   </section>
 
   <!-- ============ TODAY ============ -->
@@ -143,7 +205,8 @@ footer{margin-top:26px;text-align:center}
     <div id="today-win-slot"></div>
 
     <button class="btn" data-go="proof">Add today's proof →</button>
-    <p><button class="btn ghost" data-go="gate">Switch programme</button></p>
+    <p id="today-switch-slot"><button class="btn ghost" data-go="gate">Switch programme</button></p>
+    <p><button class="btn ghost" data-signout>Sign out / switch role</button></p>
   </section>
 
   <!-- ============ ADD PROOF ============ -->
@@ -244,6 +307,24 @@ footer{margin-top:26px;text-align:center}
       <div id="adm-list"></div></div>
     <div class="card"><b>Programme settings</b><div id="adm-settings"></div></div>
     <div class="card">
+      <b>🎨 Programme colour</b>
+      <p><small>Make La Spinta match your group. This recolours only <span id="colour-org-name">your programme</span> — buttons, glows and progress — for you and your students. Other programmes keep their own colour.</small></p>
+      <div class="swatches" id="swatches"></div>
+      <div class="spread">
+        <label for="custom-colour" style="margin:0">Custom colour</label>
+        <input type="color" id="custom-colour" value="#7c3aed">
+      </div>
+      <p><button class="btn ghost" id="colour-reset">Reset to La Spinta purple</button></p>
+    </div>
+    <div class="card">
+      <b>Student invite link</b>
+      <p><small>Share this with your students — it opens straight into your programme.</small></p>
+      <p><code id="invite-link" style="word-break:break-all"></code></p>
+      <button class="btn" id="copy-invite">Copy invite link</button>
+    </div>
+    <p id="admin-back-slot"></p>
+    <p><button class="btn ghost" data-signout>Sign out / switch role</button></p>
+    <div class="card">
       <b>Demo controls</b>
       <p><small>All data here is seeded demo data stored only in this browser (localStorage).</small></p>
       <button class="btn ghost" id="reset">Reset demo data</button>
@@ -281,6 +362,28 @@ const PROGRAMMES = {
   }
 };
 
+/* Demo access codes (shown on the gate so Shekinah can try every role).
+   Real owner/admin accounts + invite-link login are backend roadmap. */
+const ACCESS = {
+  owner:{code:"owner-push", label:"Owner — Shekinah"},
+  maureen:{code:"maureen-push", label:"Maureen — Maureen's Job Hunt admin"},
+  bba:{code:"bba-push", label:"BBA Admin — BBA Push Group admin"}
+};
+/* Programme colour presets: [name, main, second]. Default = La Spinta purple. */
+const DEFAULT_COLOUR = {name:"La Spinta purple", main:"#7c3aed", second:"#d946ef"};
+const COLOUR_PRESETS = [
+  DEFAULT_COLOUR,
+  {name:"Fuchsia pink", main:"#d946ef", second:"#ec4899"},
+  {name:"Light lilac", main:"#a78bfa", second:"#c4b5fd"},
+  {name:"Baby pink", main:"#f472b6", second:"#f9a8d4"},
+  {name:"Royal blue", main:"#2563eb", second:"#38bdf8"},
+  {name:"Emerald", main:"#059669", second:"#34d399"},
+  {name:"Orange", main:"#ea580c", second:"#fbbf24"},
+  {name:"Red", main:"#dc2626", second:"#fb7185"},
+  {name:"Gold", main:"#b45309", second:"#f59e0b"},
+  {name:"Teal", main:"#0d9488", second:"#2dd4bf"}
+];
+
 /* Seeded demo classmates (labelled demo in the UI). done = today's count. */
 const SEED_BOARD = {
   maureen:[
@@ -310,15 +413,61 @@ const KEY = "laspinta-demo-v1";
 function freshState(){
   return {
     programme:null, proofQuota:null, hired:false,
+    role:"student", adminOrg:null,          // owner | admin | student
+    colours:{maureen:{...DEFAULT_COLOUR}, bba:{...DEFAULT_COLOUR}},
+    settings:{},                            // per-org quota/deadline/reminder overrides
+    orgRequests:[
+      {name:"Glow Skin Sellers Circle",by:"Adaeze N.",status:"pending"},
+      {name:"Graduate Job Hunters PH",by:"Chinedu E.",status:"pending"}
+    ],
     proofs:{maureen:{outreach:[]}, bba:{comments:[],dms:[]}},
     followups:JSON.parse(JSON.stringify(SEED_FOLLOW)),
     wins:JSON.parse(JSON.stringify(SEED_WINS))
   };
 }
 let state;
-try{ state = JSON.parse(localStorage.getItem(KEY)) || freshState(); }
-catch(e){ state = freshState(); }
+try{
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  state = Object.assign(freshState(), saved || {});   // migrate older demo saves
+  state.colours = Object.assign(freshState().colours, state.colours || {});
+  state.settings = state.settings || {};
+  if(!state.role) state.role = "student";
+}catch(e){ state = freshState(); }
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+/* Apply admin-edited settings (quota targets, deadline, reminder) per org. */
+function applySettings(){
+  for(const id of Object.keys(PROGRAMMES)){
+    const s = state.settings[id]; if(!s) continue;
+    if(s.deadline) PROGRAMMES[id].deadline = s.deadline;
+    if(s.reminder) PROGRAMMES[id].reminder = s.reminder;
+    if(s.targets) for(const q of PROGRAMMES[id].quotas)
+      if(s.targets[q.id]) q.target = s.targets[q.id];
+  }
+}
+applySettings();
+
+/* ---------- programme colour ---------- */
+function hexA(hex,a){
+  const n=parseInt(hex.slice(1),16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;
+}
+function shade(hex,amt){ // lighten (amt>0) a hex colour for gradients
+  const n=parseInt(hex.slice(1),16);
+  const f=v=>Math.max(0,Math.min(255,Math.round(v+(255-v)*amt)));
+  return "#"+[n>>16&255,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("");
+}
+function colourOf(org){ return (state.colours && state.colours[org]) || DEFAULT_COLOUR; }
+function applyColour(org){
+  const c = org ? colourOf(org) : DEFAULT_COLOUR, r=document.documentElement.style;
+  r.setProperty("--accent",c.main); r.setProperty("--accent2",c.second);
+  r.setProperty("--purple",c.main); r.setProperty("--fuchsia",c.second);
+  r.setProperty("--glowA",hexA(c.main,.55)); r.setProperty("--glowB",hexA(c.second,.35));
+}
+function setColour(org,colour){
+  state.colours[org]={...colour}; save();
+  if(state.programme===org) applyColour(org);
+}
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -355,15 +504,34 @@ const NAV = [
   ["follow","↩","Follow-ups"],["wins","🎉","Wins"],["admin","⚙","Admin"]
 ];
 function renderNav(active){
-  const items = NAV.filter(([id])=> id!=="wins" || isJob()); // Wins: job-hunting only
+  let items;
+  if(state.role==="owner" && (active==="owner"||active==="admin"))
+    items=[["owner","👑","Owner"],["admin","⚙","Admin"],["board","♛","Board"]];
+  else if(state.role==="admin")
+    items=NAV.filter(([id])=> id!=="wins" || isJob());
+  else // student: no admin
+    items=NAV.filter(([id])=> id!=="admin" && (id!=="wins" || isJob()));
   $("nav-inner").innerHTML = items.map(([id,icon,label])=>
     `<button data-go="${id}" class="${id===active?"on":""}"><b>${icon}</b>${label}</button>`).join("");
-  $("nav").classList.toggle("hidden", !state.programme || active==="gate");
+  $("nav").classList.toggle("hidden",
+    active==="gate" || active==="access" || (!state.programme && active!=="owner"));
 }
 function go(view){
+  /* Role guards: admin is locked to their own programme; owner only via code. */
+  if(state.role==="admin"){
+    if(view==="owner"||view==="gate") view="admin";
+    state.programme=state.adminOrg;
+  }
+  if(view==="owner" && state.role!=="owner") view="gate";
+  if(view==="admin" && state.role==="student") view="today";
   if(view==="wins" && !isJob()) view="today"; // never in BBA
+  if(view!=="gate" && view!=="access" && view!=="owner" && !state.programme) view="gate";
+  applyColour(view==="gate"||view==="owner"||view==="access" ? null : state.programme);
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+view));
   renderNav(view);
+  if(view==="gate") renderGate();
+  if(view==="access") renderAccess();
+  if(view==="owner") renderOwner();
   if(view==="today") renderToday();
   if(view==="proof") renderProof();
   if(view==="board") renderBoard();
@@ -372,15 +540,124 @@ function go(view){
   if(view==="admin") renderAdmin();
   window.scrollTo({top:0,behavior:"smooth"});
 }
+function signOut(){
+  state.role="student"; state.adminOrg=null; state.programme=null; save();
+  applyColour(null); go("gate"); toast("Signed out. Choose who is entering.");
+}
+let pendingRole="student", pendingOrg=null; // gate selection before code entry
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-signout]")){ signOut(); return; }
+  const roleBtn=e.target.closest("[data-role]");
+  if(roleBtn){
+    pendingRole=roleBtn.dataset.role;
+    document.querySelectorAll("[data-role]").forEach(b=>
+      b.classList.toggle("on",b.dataset.role===pendingRole));
+    $("role-note").textContent =
+      pendingRole==="owner" ? "Owner: tap below to enter Shekinah's code — you manage every programme." :
+      pendingRole==="admin" ? "Admin: choose your programme below, then enter your code. You see only your group." :
+      "Students: choose your programme below.";
+    if(pendingRole==="owner"){ pendingOrg=null; go("access"); }
+    return;
+  }
+  const manage=e.target.closest("[data-manage]");
+  if(manage && state.role==="owner"){
+    state.programme=manage.dataset.manage;
+    state.proofQuota=prog().quotas[0].id; save(); go("admin"); return;
+  }
+  const viewAs=e.target.closest("[data-viewas]");
+  if(viewAs && state.role==="owner"){
+    state.programme=viewAs.dataset.viewas;
+    state.proofQuota=prog().quotas[0].id; save(); go("today"); return;
+  }
+  const approve=e.target.closest("[data-approve-org]");
+  if(approve && state.role==="owner"){
+    const req=state.orgRequests[+approve.dataset.approveOrg];
+    if(req){ req.status="approved"; save(); renderOwner();
+      toast(`✓ ${req.name} approved (demo).`); }
+    return;
+  }
   const enter=e.target.closest("[data-enter]");
   if(enter){
-    state.programme=enter.dataset.enter;
+    const org=enter.dataset.enter;
+    if(pendingRole==="admin"){ pendingOrg=org; go("access"); return; }
+    if(state.role==="admin" && org!==state.adminOrg){ go("admin"); return; } // isolation
+    state.programme=org;
     state.proofQuota=prog().quotas[0].id; save(); go("today"); return;
   }
   const goBtn=e.target.closest("[data-go]");
   if(goBtn) go(goBtn.dataset.go);
 });
+
+/* ---------- gate / access / owner ---------- */
+function renderGate(){
+  document.querySelectorAll("[data-enter]").forEach(card=>{
+    const c=colourOf(card.dataset.enter);
+    card.style.borderColor=hexA(c.second,.55);
+    card.style.boxShadow=`0 18px 44px ${hexA(c.main,.35)}`;
+  });
+}
+function renderAccess(){
+  const isOwner=pendingRole==="owner";
+  $("access-pill").textContent=isOwner?"👑 Owner":"🗝️ Programme admin";
+  $("access-head").innerHTML=isOwner?"Welcome back,<br><em>Shekinah.</em>":"Your programme.<br><em>Your people.</em>";
+  $("access-sub").textContent=isOwner
+    ? "Enter the owner code to see and manage every programme."
+    : "Enter your admin code. You will see only your own programme — its students, settings and colour.";
+  $("access-org-slot").innerHTML=isOwner?"":`
+    <label for="access-org">Programme</label>
+    <select id="access-org">
+      ${Object.values(PROGRAMMES).map(p=>
+        `<option value="${p.id}" ${p.id===pendingOrg?"selected":""}>${esc(p.name)}</option>`).join("")}
+    </select>`;
+  $("access-code").value="";
+  $("access-msg").className="msg";
+  setTimeout(()=>$("access-code").focus(),80);
+}
+$("access-submit").addEventListener("click",()=>{
+  const code=$("access-code").value.trim().toLowerCase();
+  if(pendingRole==="owner"){
+    if(code!==ACCESS.owner.code)
+      return showMsg("access-msg","That code isn't right. Demo owner code: owner-push",false);
+    state.role="owner"; state.adminOrg=null; save(); go("owner");
+    toast("👑 Welcome, Shekinah. Every programme is yours.");
+    return;
+  }
+  const org=$("access-org") ? $("access-org").value : pendingOrg;
+  if(!org || code!==ACCESS[org].code)
+    return showMsg("access-msg",
+      `That code doesn't match ${org?PROGRAMMES[org].name:"that programme"}. Check the demo codes on the gate.`,false);
+  state.role="admin"; state.adminOrg=org; state.programme=org;
+  state.proofQuota=prog().quotas[0].id; save(); go("admin");
+  toast(`🗝️ Welcome — ${PROGRAMMES[org].name} is yours to run.`);
+});
+$("access-code").addEventListener("keydown",e=>{
+  if(e.key==="Enter") $("access-submit").click();
+});
+function renderOwner(){
+  if(state.role!=="owner") return;
+  $("owner-programmes").innerHTML=Object.values(PROGRAMMES).map(p=>{
+    const rows=boardRows(p.id), total=targetTotal(p.id);
+    const done=rows.filter(r=>r.done>=total).length, c=colourOf(p.id);
+    return `<div class="card" style="border-color:${hexA(c.second,.55)};box-shadow:0 18px 44px ${hexA(c.main,.35)}">
+      <div class="spread"><b style="font-size:19px">${esc(p.name)}</b>
+        <span class="pill">${p.type==="job"?"Job hunting":"Comment/DM push"}</span></div>
+      <p><small>${rows.length} students · ${done} done today · ${rows.length-done} not yet
+        ${p.type==="job"?` · 🎉 ${state.wins.length} job wins`:""}
+        · colour: ${esc(c.name)}</small></p>
+      <div class="row">
+        <button class="btn" data-manage="${p.id}">Manage admin →</button>
+        <button class="btn ghost" data-viewas="${p.id}">View as student</button>
+      </div></div>`;
+  }).join("");
+  $("owner-org-requests").innerHTML=state.orgRequests.map((r,i)=>`
+    <div class="item"><div class="grow"><b>${esc(r.name)}</b><br>
+      <small>Requested by ${esc(r.by)} · free organisation</small></div>
+      ${r.status==="approved"
+        ? `<span class="tag green">✓ Approved</span>`
+        : `<button class="btn small" data-approve-org="${i}">Approve</button>`}
+    </div>`).join("");
+}
+$("owner-signout").addEventListener("click",signOut);
 
 /* ---------- today ---------- */
 function renderToday(){
@@ -406,6 +683,8 @@ function renderToday(){
   const days=["M","T","W","T","F","S","S"], todayIdx=(new Date().getDay()+6)%7;
   $("week").innerHTML=days.map((d,i)=>
     `<i class="${i<todayIdx?"done":i===todayIdx?"today":""}">${i<todayIdx?"✓":d}</i>`).join("");
+  $("today-switch-slot").innerHTML = state.role==="admin" ? "" :
+    `<button class="btn ghost" data-go="${state.role==="owner"?"owner":"gate"}">${state.role==="owner"?"← Owner dashboard":"Switch programme"}</button>`;
   $("today-win-slot").innerHTML = isJob() ? `
     <div class="card hero" style="text-align:center">
       <b style="font-size:19px">🎉 ${state.wins.length} people in this group have got the job</b>
@@ -504,7 +783,8 @@ $("add-follow").addEventListener("click",()=>{
 /* ---------- wins (job-hunting only) ---------- */
 function celebrate(){
   const box=document.createElement("div"); box.className="confetti";
-  const colours=["#d946ef","#7c3aed","#f9a8d4","#ede9fe","#ffffff","#22c55e"];
+  const ac=colourOf(state.programme);
+  const colours=[ac.second,ac.main,"#f9a8d4","#ede9fe","#ffffff","#22c55e"];
   for(let i=0;i<70;i++){
     const piece=document.createElement("i");
     piece.style.left=Math.random()*100+"vw";
@@ -560,21 +840,99 @@ function renderAdmin(){
     </div>` : "";
   $("adm-settings").innerHTML=`
     <p><small>Programme</small><br><b>${esc(p.name)}</b> (${isJob()?"job hunting":"comment/DM push"})</p>
-    ${p.quotas.map(q=>`<p><small>${esc(q.label)}</small><br><b>${q.target} daily</b> · ${esc(q.channels)}</p>`).join("")}
-    <p><small>Rhythm · deadline · reminder</small><br><b>${p.rhythm} · by ${p.deadline} · remind ${p.reminder}</b></p>
-    <p><small>Timezone (one per programme)</small><br><b>${p.timezone}</b></p>
-    <p><small>Student invite link</small><br><b>${esc(p.invite)}</b></p>
-    <p><small>Proof</small><br><b>Auto-approved · duplicates blocked · screenshots never saved</b></p>`;
+    ${p.quotas.map(q=>`
+      <label for="set-target-${q.id}">${esc(q.label)} target (daily) · ${esc(q.channels)}</label>
+      <input class="input" type="number" min="1" max="200" id="set-target-${q.id}" value="${q.target}">`).join("")}
+    <label for="set-deadline">Deadline (e.g. 9:00pm)</label>
+    <input class="input" id="set-deadline" value="${esc(p.deadline)}">
+    <label for="set-reminder">Reminder time (e.g. 6:00pm)</label>
+    <input class="input" id="set-reminder" value="${esc(p.reminder)}">
+    <p><small>Rhythm · timezone (one per programme)</small><br><b>${p.rhythm} · ${p.timezone}</b></p>
+    <p><small>Proof</small><br><b>Auto-approved · duplicates blocked · screenshots never saved</b></p>
+    <div class="msg" id="settings-msg"></div>
+    <button class="btn" id="save-settings">Save settings →</button>`;
+  $("save-settings").addEventListener("click",()=>{
+    const targets={};
+    for(const q of p.quotas){
+      const v=parseInt($("set-target-"+q.id).value,10);
+      if(!v||v<1) return showMsg("settings-msg",`${q.label} target must be at least 1.`,false);
+      targets[q.id]=v;
+    }
+    state.settings[p.id]={
+      targets,
+      deadline:$("set-deadline").value.trim()||p.deadline,
+      reminder:$("set-reminder").value.trim()||p.reminder
+    };
+    save(); applySettings(); renderAdmin();
+    toast(`✓ ${p.name} settings saved.`);
+  });
+  /* colour customisation — this programme only */
+  $("colour-org-name").textContent=p.name;
+  const current=colourOf(p.id);
+  $("swatches").innerHTML=COLOUR_PRESETS.map((c,i)=>
+    `<button class="swatch ${c.main===current.main?"on":""}" data-swatch="${i}"
+       title="${esc(c.name)}" aria-label="${esc(c.name)}"
+       style="background:linear-gradient(135deg,${c.main},${c.second})"></button>`).join("");
+  document.querySelectorAll("[data-swatch]").forEach(b=>b.onclick=()=>{
+    const c=COLOUR_PRESETS[+b.dataset.swatch];
+    setColour(p.id,c); renderAdmin();
+    toast(`🎨 ${p.name} is now ${c.name}.`);
+  });
+  $("custom-colour").value=current.main;
+  $("custom-colour").oninput=e=>{
+    const main=e.target.value;
+    setColour(p.id,{name:"Custom "+main,main,second:shade(main,.35)});
+    document.querySelectorAll("[data-swatch]").forEach(b=>b.classList.remove("on"));
+  };
+  $("custom-colour").onchange=()=>toast(`🎨 ${p.name} custom colour saved.`);
+  $("colour-reset").onclick=()=>{
+    setColour(p.id,DEFAULT_COLOUR); renderAdmin();
+    toast(`🎨 ${p.name} is back to La Spinta purple.`);
+  };
+  /* invite deep link for this programme */
+  const invite=location.href.split(/[?#]/)[0]+"?org="+p.id;
+  $("invite-link").textContent=invite;
+  $("copy-invite").onclick=async()=>{
+    try{ await navigator.clipboard.writeText(invite); toast("🔗 Invite link copied."); }
+    catch(e){ toast("Copy this link: "+invite); }
+  };
+  $("admin-back-slot").innerHTML = state.role==="owner"
+    ? `<button class="btn ghost" data-go="owner">← Owner dashboard (all programmes)</button>` : "";
 }
 $("nudge").addEventListener("click",()=>toast("📣 Demo nudge sent to everyone not yet done."));
 $("reset").addEventListener("click",()=>{
-  const keep=state.programme; state=freshState(); state.programme=keep;
+  const keep={programme:state.programme,role:state.role,adminOrg:state.adminOrg,
+              colours:state.colours,settings:state.settings,orgRequests:state.orgRequests};
+  state=Object.assign(freshState(),keep);
   state.proofQuota=prog().quotas[0].id; save(); go("admin");
-  toast("Demo data reset.");
+  toast("Demo progress reset — access, colours and settings kept.");
 });
 
-/* ---------- start ---------- */
-if(state.programme && PROGRAMMES[state.programme]) go("today"); else go("gate");
+/* ---------- start / deep links ----------
+   ?org=maureen | ?org=bba  -> straight into that programme
+   ?role=owner | ?role=admin (+ &org=) -> access-code screen   */
+(function start(){
+  const params=new URLSearchParams(location.search);
+  const org=params.get("org"), role=params.get("role");
+  if(role==="owner"){ pendingRole="owner"; pendingOrg=null; go("access"); return; }
+  if(role==="admin"){
+    pendingRole="admin";
+    pendingOrg=PROGRAMMES[org]?org:null;
+    document.querySelectorAll("[data-role]").forEach(b=>
+      b.classList.toggle("on",b.dataset.role==="admin"));
+    go("access"); return;
+  }
+  if(org && PROGRAMMES[org] && state.role!=="admin"){
+    state.programme=org; state.proofQuota=prog().quotas[0].id; save();
+    go("today"); return;
+  }
+  if(state.role==="owner") go("owner");
+  else if(state.role==="admin" && state.adminOrg){
+    state.programme=state.adminOrg; go("admin");
+  }
+  else if(state.programme && PROGRAMMES[state.programme]) go("today");
+  else go("gate");
+})();
 </script>
 </body>
 </html>
