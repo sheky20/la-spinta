@@ -1,0 +1,18 @@
+import {planProof,canAccess,winsAllowed,norm} from "./worker.js";
+let pass=0,fail=0; const t=(n,c)=>{c?pass++:fail++;console.log((c?"PASS":"FAIL")+" "+n)};
+let p=planProof({existingToday:19,target:20,items:["@a","@b","@c"]});
+t("quota lock: only room accepted",p.accepted.length===1&&p.overflow.length===2&&p.totalAfter===20);
+p=planProof({existingToday:20,target:20,items:["@x"]});
+t("locked quota accepts nothing, no carry-over",p.locked&&p.accepted.length===0);
+p=planProof({existingToday:2,target:20,existingNorms:["@ada"],items:["@Ada"," @ada ","@bola","@BOLA"]});
+t("duplicates blocked case/space-insensitive",p.accepted.length===1&&p.duplicates.length===3);
+const bbaC=planProof({existingToday:20,target:20,items:["extra comment"]});
+const bbaD=planProof({existingToday:5,target:20,items:["@dm1"]});
+t("BBA separation: comments locked, DMs still open (no cross-cover)",bbaC.accepted.length===0&&bbaD.accepted.length===1);
+t("wins guard: job yes, BBA push no",winsAllowed({type:"job"})&&!winsAllowed({type:"push"}));
+t("role isolation: Maureen admin cannot access BBA",!canAccess({role:"admin",programme_id:"maureen"},"bba"));
+t("role isolation: BBA admin cannot access Maureen",!canAccess({role:"admin",programme_id:"bba"},"maureen"));
+t("owner accesses all",canAccess({role:"owner",programme_id:null},"bba")&&canAccess({role:"owner"},"maureen"));
+t("student only own programme",canAccess({role:"student",programme_id:"bba"},"bba")&&!canAccess({role:"student",programme_id:"bba"},"maureen"));
+t("norm trims/collapses",norm("  @Ada   Bakes ")==="@ada bakes");
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

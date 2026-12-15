@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS programmes(id TEXT PRIMARY KEY,slug TEXT UNIQUE NOT NULL,name TEXT NOT NULL,type TEXT NOT NULL CHECK(type IN('job','push')),colour_main TEXT NOT NULL DEFAULT '#7c3aed',colour_second TEXT NOT NULL DEFAULT '#d946ef',colour_name TEXT NOT NULL DEFAULT 'La Spinta purple',deadline TEXT NOT NULL DEFAULT '9:00pm',reminder TEXT NOT NULL DEFAULT '6:00pm',timezone TEXT NOT NULL DEFAULT 'Africa/Lagos',rhythm TEXT NOT NULL DEFAULT 'Daily',status TEXT NOT NULL DEFAULT 'approved',created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS quotas(id TEXT NOT NULL,programme_id TEXT NOT NULL,label TEXT NOT NULL,channels TEXT NOT NULL,target INTEGER NOT NULL,PRIMARY KEY(programme_id,id));
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,username TEXT UNIQUE NOT NULL,name TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN('owner','admin','student')),programme_id TEXT,password_hash TEXT NOT NULL,must_change INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL,expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS invites(token_hash TEXT PRIMARY KEY,programme_id TEXT NOT NULL,created_by TEXT NOT NULL,expires_at TEXT NOT NULL,used_by TEXT);
+CREATE TABLE IF NOT EXISTS proofs(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,programme_id TEXT NOT NULL,quota_id TEXT NOT NULL,recipient TEXT NOT NULL,recipient_norm TEXT NOT NULL,day TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'approved',created_at TEXT NOT NULL,UNIQUE(user_id,programme_id,quota_id,recipient_norm));
+CREATE TABLE IF NOT EXISTS followups(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,programme_id TEXT NOT NULL,name TEXT NOT NULL,status TEXT NOT NULL,check_back_date TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS wins(id TEXT PRIMARY KEY,user_id TEXT NOT NULL,programme_id TEXT NOT NULL,name TEXT NOT NULL,role TEXT,start_date TEXT,created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS org_requests(id TEXT PRIMARY KEY,name TEXT NOT NULL,requested_by TEXT NOT NULL,contact TEXT,type TEXT NOT NULL DEFAULT 'push',status TEXT NOT NULL DEFAULT 'pending',created_at TEXT NOT NULL);
+INSERT OR IGNORE INTO programmes VALUES('maureen','maureen','Maureen''s Job Hunt','job','#7c3aed','#d946ef','La Spinta purple','9:00pm','6:00pm','Africa/Lagos','Daily','approved',datetime('now'));
+INSERT OR IGNORE INTO programmes VALUES('bba','bba','BBA Push Group','push','#7c3aed','#d946ef','La Spinta purple','9:00pm','6:00pm','Africa/Lagos','Daily','approved',datetime('now'));
+INSERT OR IGNORE INTO quotas VALUES('outreach','maureen','Job outreach','Gmail · Instagram · LinkedIn — one combined target',20);
+INSERT OR IGNORE INTO quotas VALUES('comments','bba','Comments','Facebook · TikTok',20);
+INSERT OR IGNORE INTO quotas VALUES('dms','bba','Cold DMs','Facebook · Instagram · No email',20);

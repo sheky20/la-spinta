@@ -9,9 +9,13 @@ leaderboard. Programme admins see who is done and who is not — yet.
 Created by **Shekinah Avagah**, Nigerian D2C/service brand growth strategist
 and founder of Elroi Learning Academy.
 
-> **Demo note:** this is a lean, temporary build. It runs as a single static
-> file with seeded demo data stored only in your browser (`localStorage`).
-> There is no backend, no accounts, and no real student data yet.
+> **Live:** https://laspinta.vercel.app · **API:** https://laspinta-api.sabibyshekinahavagah.workers.dev
+> Real backend (15 Dec 2026): Cloudflare Worker + D1 (`laspinta-api` /
+> `laspinta-db`, source in `../backend/`). Real accounts, invite-link student
+> join, synced proof/leaderboard/follow-ups/wins/settings, and on-phone
+> Tesseract.js OCR. The seeded demo still works without an account and is the
+> automatic fallback if the API is unreachable. Reminders/nudges are not yet
+> delivered by push — reminder time is stored per programme.
 
 ## The two demo programmes
 
@@ -86,7 +90,7 @@ fuchsia pink, light lilac, baby pink, black, white). Green means one thing:
 
 La Spinta has three levels of access. Demo codes are shown on the gate
 under **Demo access** so anyone reviewing the build can try every role;
-real owner/admin accounts and invite-link login come with the backend.
+real owner/admin/student accounts and invite-link login are live in the backend (sign in on the gate); demo codes only unlock the local demo.
 
 | Role | Who | Demo code | Sees |
 | --- | --- | --- | --- |
@@ -127,4 +131,4 @@ group's colour. Changing BBA's colour never touches Maureen's.
 
 - **Live app:** https://sheky20.github.io/la-spinta/
 - **Code:** https://github.com/sheky20/la-spinta
-- Pretty link: coming
+- Pretty link: https://laspinta.vercel.app

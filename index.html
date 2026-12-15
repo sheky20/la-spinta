@@ -146,7 +146,7 @@ input[type=color]{width:64px;height:46px;border:1px solid var(--line);border-rad
       <b>Your screenshot never leaves your phone.</b>
       <p><small>Proof images are selected and read on your device only. La Spinta records who you sent to — never the screenshot itself.</small></p>
     </div>
-    <p style="text-align:center"><small>Seeded demo data · Built by Shekinah Avagah</small></p>
+    <p style="text-align:center"><small>Real backend live · demo also available · Built by Shekinah Avagah</small></p>
   </section>
 
   <!-- ============ ACCESS CODE ============ -->
@@ -933,6 +933,173 @@ $("reset").addEventListener("click",()=>{
   else if(state.programme && PROGRAMMES[state.programme]) go("today");
   else go("gate");
 })();
+</script>
+<script>
+/* ===== La Spinta real backend layer (Cloudflare Worker + D1) =====
+   Screenshots are read on this phone only (Tesseract.js OCR) and never uploaded.
+   If the API is unreachable the app falls back to demo mode gracefully. */
+const API="https://laspinta-api.sabibyshekinahavagah.workers.dev";
+let apiToken=localStorage.getItem("laspinta-token")||"", apiUser=null, apiOnline=false;
+async function api(path,opts={}){
+  const r=await fetch(API+path,{...opts,headers:{"content-type":"application/json",
+    ...(apiToken?{authorization:"Bearer "+apiToken}:{})}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||"API error "+r.status);
+  return d;
+}
+async function apiSync(){
+  if(!apiToken||!apiUser) return;
+  const slug=state.programme||apiUser.programme||"maureen";
+  const s=await api(`/api/programmes/${slug}/state`);
+  const p=PROGRAMMES[slug]; if(!p) return;
+  p.deadline=s.programme.deadline; p.reminder=s.programme.reminder;
+  state.colours[slug]=s.programme.colour;
+  for(const q of p.quotas){const sq=s.quotas.find(x=>x.id===q.id); if(sq)q.target=sq.target;
+    state.proofs[slug][q.id]=s.myProofs.filter(x=>x.quota_id===q.id).map(x=>x.recipient);}
+  state.followups=s.followups.map(f=>({name:f.name,status:f.status,date:f.check_back_date||""}));
+  if(p.type==="job") state.wins=s.wins.map(w=>({name:w.name,role:w.role||"",start:w.start_date||""}));
+  SEED_BOARD[slug]=s.leaderboard.map(r=>[r.id===apiUser.id?"You ("+r.name+")":r.name,r.done,0]);
+  save(); applyColour(slug);
+}
+function apiCard(){
+  const gate=document.getElementById("view-gate"); if(!gate||document.getElementById("api-card"))return;
+  const invite=new URLSearchParams(location.search).get("invite");
+  const card=document.createElement("div"); card.className="card hero"; card.id="api-card";
+  card.innerHTML= invite? `<b>🎉 You are invited to La Spinta</b>
+    <p><small>Create your student account. Your screenshots stay on your phone — only who you sent to is recorded.</small></p>
+    <label>Your name</label><input class="input" id="join-name" autocomplete="name">
+    <label>Username</label><input class="input" id="join-user" autocomplete="username">
+    <label>Password (8+ characters)</label><input class="input" id="join-pass" type="password" autocomplete="new-password">
+    <div class="msg" id="join-msg"></div><button class="btn" id="join-btn">Join my programme →</button>`
+  : `<b>Real sign-in</b> <span class="pill" id="api-status">checking…</span>
+    <p><small>Owner, Maureen, BBA admin and invited students sign in here. Progress syncs to your admin. Demo below still works without an account.</small></p>
+    <label>Username</label><input class="input" id="login-user" autocomplete="username" placeholder="shekinah / maureen / bba-admin / your username">
+    <label>Password</label><input class="input" id="login-pass" type="password" autocomplete="current-password">
+    <div class="msg" id="login-msg"></div><button class="btn" id="login-btn">Sign in →</button>
+    <div id="change-slot"></div>
+    <details style="margin-top:14px"><summary><b>Bring your organisation to La Spinta (free)</b></summary>
+      <label>Organisation / programme name</label><input class="input" id="org-name">
+      <label>Your name</label><input class="input" id="org-by">
+      <label>Contact (email or WhatsApp)</label><input class="input" id="org-contact">
+      <div class="msg" id="org-msg"></div><button class="btn ghost" id="org-btn">Request approval from Shekinah</button></details>`;
+  gate.insertBefore(card,gate.children[3]||null);
+  fetch(API+"/api/health").then(r=>r.json()).then(()=>{apiOnline=true;
+    const el=document.getElementById("api-status"); if(el)el.textContent="● live backend";})
+    .catch(()=>{const el=document.getElementById("api-status"); if(el)el.textContent="demo mode (API unreachable)";});
+  const login=document.getElementById("login-btn");
+  if(login) login.onclick=async()=>{
+    try{const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({
+      username:document.getElementById("login-user").value,password:document.getElementById("login-pass").value})});
+      apiToken=d.token; apiUser=d.user; localStorage.setItem("laspinta-token",apiToken);
+      state.role=d.user.role; state.adminOrg=d.user.role==="admin"?d.user.programme:null;
+      state.programme=d.user.programme||"maureen"; state.proofQuota=prog().quotas[0].id; save();
+      await apiSync();
+      if(d.user.mustChange){ showMsg("login-msg","Signed in ✓ Please set your own password now:",true);
+        document.getElementById("change-slot").innerHTML=
+        `<label>Temporary password again</label><input class="input" id="cp-cur" type="password">
+         <label>Your new password (8+)</label><input class="input" id="cp-new" type="password">
+         <button class="btn" id="cp-btn">Save my password →</button>`;
+        document.getElementById("cp-btn").onclick=async()=>{try{
+          await api("/api/auth/change-password",{method:"POST",body:JSON.stringify({
+            current:document.getElementById("cp-cur").value,next:document.getElementById("cp-new").value})});
+          toast("✓ Password changed. Welcome in!"); go(d.user.role==="owner"?"owner":d.user.role==="admin"?"admin":"today");
+        }catch(e){showMsg("login-msg",e.message,false);}};
+        return; }
+      go(d.user.role==="owner"?"owner":d.user.role==="admin"?"admin":"today");
+      toast("✓ Signed in — progress now syncs live.");
+    }catch(e){showMsg("login-msg",e.message+" (Demo mode below still works.)",false);}
+  };
+  const join=document.getElementById("join-btn");
+  if(join) join.onclick=async()=>{try{
+    const d=await api("/api/join",{method:"POST",body:JSON.stringify({invite,
+      name:document.getElementById("join-name").value,username:document.getElementById("join-user").value,
+      password:document.getElementById("join-pass").value})});
+    apiToken=d.token; apiUser=d.user; localStorage.setItem("laspinta-token",apiToken);
+    state.role="student"; state.programme=d.user.programme; state.proofQuota=prog().quotas[0].id; save();
+    await apiSync(); go("today"); toast("🎉 Welcome to the push!");
+  }catch(e){showMsg("join-msg",e.message,false);}};
+  const org=document.getElementById("org-btn");
+  if(org) org.onclick=async()=>{try{
+    const d=await api("/api/org-requests",{method:"POST",body:JSON.stringify({
+      name:document.getElementById("org-name").value,requestedBy:document.getElementById("org-by").value,
+      contact:document.getElementById("org-contact").value})});
+    showMsg("org-msg",d.message,true);
+  }catch(e){showMsg("org-msg",e.message,false);}};
+}
+document.addEventListener("DOMContentLoaded",apiCard); apiCard();
+/* Intercept actions in real mode (capture phase, before demo handlers). */
+document.addEventListener("click",async e=>{
+  if(!apiToken||!apiUser) return;
+  const id=e.target.id;
+  if(id==="submit-proof"){e.stopImmediatePropagation();e.preventDefault();
+    const items=document.getElementById("names").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    try{const d=await api("/api/proof",{method:"POST",body:JSON.stringify(
+      {programme:state.programme,quota:state.proofQuota,items})});
+      await apiSync(); document.getElementById("names").value="";
+      let t=d.message; if(d.duplicates.length)t+=` Blocked duplicates: ${d.duplicates.join(", ")}.`;
+      if(d.overflow.length)t+=` ${d.overflow.length} over target not counted — no extra credit.`;
+      showMsg("proof-msg",t,d.accepted.length>0); renderProof();
+      if(myDone(state.programme)>=targetTotal(state.programme))celebrate();
+    }catch(err){showMsg("proof-msg",err.message,false);} return;}
+  if(id==="add-follow"){e.stopImmediatePropagation();e.preventDefault();
+    try{await api("/api/followups",{method:"POST",body:JSON.stringify({programme:state.programme,
+      name:document.getElementById("fu-name").value,status:document.getElementById("fu-status").value,
+      date:document.getElementById("fu-date").value})});
+      await apiSync(); renderFollow(); showMsg("fu-msg","Added — follow-ups never count toward today.",true);
+    }catch(err){showMsg("fu-msg",err.message,false);} return;}
+  if(id==="submit-win"){e.stopImmediatePropagation();e.preventDefault();
+    try{await api("/api/wins",{method:"POST",body:JSON.stringify({programme:state.programme,
+      name:document.getElementById("win-name").value,role:document.getElementById("win-role").value,
+      start:document.getElementById("win-start").value})});
+      state.hired=true; await apiSync(); renderWins(); celebrate(); toast("🎉 Your win is on the wall!");
+    }catch(err){showMsg("win-msg",err.message,false);} return;}
+  if(id==="copy-invite"){e.stopImmediatePropagation();e.preventDefault();
+    try{const d=await api("/api/invites",{method:"POST",body:JSON.stringify({programme:state.programme})});
+      const link=location.href.split(/[?#]/)[0]+d.path;
+      document.getElementById("invite-link").textContent=link;
+      try{await navigator.clipboard.writeText(link);toast("🔗 Real invite link copied (14 days).");}
+      catch(_){toast("Copy this invite link: "+link);}
+    }catch(err){toast(err.message);} return;}
+  if(id==="save-settings"||e.target.closest("[data-swatch]")||id==="colour-reset"){
+    setTimeout(async()=>{try{const p=prog();const targets={};
+      for(const q of p.quotas){const el=document.getElementById("set-target-"+q.id);
+        if(el)targets[q.id]=parseInt(el.value,10);}
+      await api(`/api/programmes/${p.id}/settings`,{method:"PATCH",body:JSON.stringify({
+        colour:colourOf(p.id),deadline:document.getElementById("set-deadline")?.value,
+        reminder:document.getElementById("set-reminder")?.value,targets})});
+      toast("✓ Saved live — your students see it too.");
+    }catch(err){toast("Saved on this phone only: "+err.message);}},50);}
+},true);
+/* On-phone OCR: image never leaves the device. Manual typing always remains. */
+let ocrLoading=null;
+function loadOCR(){ if(window.Tesseract) return Promise.resolve();
+  if(!ocrLoading) ocrLoading=new Promise((res,rej)=>{const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload=res; s.onerror=rej; document.head.appendChild(s);});
+  return ocrLoading; }
+document.addEventListener("change",async e=>{
+  if(e.target.id!=="files"||!e.target.files.length) return;
+  const note=document.getElementById("file-note"), names=document.getElementById("names");
+  note.textContent="Reading screenshots on this phone… nothing is uploaded.";
+  try{ await loadOCR(); const found=[];
+    for(const f of e.target.files){
+      const {data}=await Tesseract.recognize(f,"eng");
+      for(const line of data.text.split("\n").map(s=>s.trim()).filter(Boolean)){
+        const handle=line.match(/@[A-Za-z0-9._]{2,}/);
+        if(handle) found.push(handle[0]);
+        else if(/^[A-Z][A-Za-z' -]{2,40}$/.test(line)) found.push(line);
+      } }
+    const uniq=[...new Set(found)];
+    if(uniq.length){ names.value=(names.value?names.value+"\n":"")+uniq.join("\n");
+      note.textContent=`Read on-phone ✓ ${uniq.length} name(s) found — check/edit below, then count. Screenshot was not uploaded or saved.`; }
+    else note.textContent="Couldn't read names clearly — type them below (one per line). Screenshot stayed on this phone.";
+  }catch(_){ note.textContent="On-phone reading unavailable — type names below. Screenshot stayed on this phone."; }
+});
+/* Restore session */
+if(apiToken) api("/api/me").then(async d=>{apiUser=d.user;apiOnline=true;
+  state.role=d.user.role; state.adminOrg=d.user.role==="admin"?d.user.programme:null;
+  if(d.user.programme)state.programme=d.user.programme; save(); await apiSync();
+}).catch(()=>{apiToken="";localStorage.removeItem("laspinta-token");});
 </script>
 </body>
 </html>
